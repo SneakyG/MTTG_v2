@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Our Love Story · Chuyện tình mình",
+  "short_name": "Mình Thương",
+  "description": "Kho kỷ niệm, hành trình và kế hoạch tương lai của MTrieu & TGiang 💕",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#120a1c",
+  "theme_color": "#120a1c",
+  "categories": ["lifestyle", "photo"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Kỷ niệm", "short_name": "Kỷ niệm", "url": "./?tab=mem", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tương lai", "short_name": "Tương lai", "url": "./?tab=plan", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
