@@ -7,7 +7,7 @@ Web app theo dõi chặng đường yêu nhau của MTrieu và TGiang. Ảnh và
 ```
 love-story/
 ├── index.html                    # khung trang
-├── css/style.css                 # giao diện (sáng/tối tự động)
+├── css/style.css                 # giao diện (tông tối "twilight")
 ├── js/
 │   ├── env.example.js            # mẫu khoá API + ID thư mục (copy thành env.js, không commit)
 │   ├── config.js                 # tên, giai đoạn hiện tại, ngày bắt đầu, ngày đặc biệt
@@ -16,13 +16,14 @@ love-story/
 │   ├── milestones.js             # thời gian bên nhau, mốc sắp tới
 │   ├── views.js                  # Trang chủ, Kỷ niệm, Hành trình
 │   ├── lightbox.js               # xem ảnh/clip toàn màn hình
-│   ├── splash.js                 # màn hình mở đầu, nền động, hiệu ứng tim
+│   ├── splash.js                 # màn hình mở đầu, nền sao + sao băng, hiệu ứng tim, vệt lấp lánh, ảnh nghiêng 3D
 │   ├── music.js                  # nhạc nền, bật tắt có nhỏ dần/to dần
 │   ├── wish.js                   # hiệu ứng dung hợp và popup lời chúc
 │   ├── edit.js                   # đăng nhập Google, thêm/xoá ảnh-clip, mục Sắp tới
 │   ├── plans.js                  # tab Tương lai: kế hoạch của hai đứa
 │   └── main.js                   # vẽ giao diện, sự kiện, khởi động
-├── assets/favicon.svg, assets/music/   # đặt the-gioi-cua-anh.mp3 vào assets/music/
+├── assets/favicon.svg, assets/icons/, assets/music/   # icon app; đặt the-gioi-cua-anh.mp3 vào assets/music/
+├── manifest.json, sw.js          # PWA: cài lên màn hình chính, cache offline
 ├── .github/workflows/deploy.yml  # tự deploy, tạo env.js từ GitHub Secrets
 ├── .gitignore
 └── .nojekyll
@@ -88,3 +89,13 @@ Cách đơn giản hơn: xoá dòng `js/env.js` trong `.gitignore`, điền key 
 
 - Key vẫn nằm trong JS mà trình duyệt tải về, nên bắt buộc giới hạn key theo domain.
 - Thư mục chia sẻ dạng link: ai có link đều xem được ảnh.
+
+## Cài như app trên điện thoại (PWA)
+
+App đã có `manifest.json`, `sw.js` (service worker) và icon trong `assets/icons/`. Sau khi deploy lên GitHub Pages (phải là https):
+
+- **iPhone (Safari):** mở trang → nút Chia sẻ → "Thêm vào MH chính" → Thêm.
+- **Android (Chrome):** mở trang → menu ⋮ → "Cài đặt ứng dụng" (hoặc "Thêm vào màn hình chính").
+
+Khi sửa danh sách file trong `sw.js` hoặc cách cache, tăng `VERSION` trong `sw.js`. Html/css/js luôn lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu.
+Đổi icon: thay các file trong `assets/icons/` (icon-192.png, icon-512.png, apple-touch-icon.png 180×180, giữ hình chính trong vùng giữa 80% để Android bo tròn không bị cắt).
